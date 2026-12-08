@@ -44,6 +44,15 @@ To see what a run would do, changing nothing:
 ./update-compose-projects.sh --dry-run
 ```
 
+## Uninstall
+
+```bash
+sudo ./uninstall.sh            # asks first
+sudo ./uninstall.sh --yes      # no prompt
+```
+
+This stops and disables the timer, then removes its service and timer files. Project directories, their containers and images, and `.no-auto-update` files are left alone. Running `uninstall.sh` again does nothing once the units are gone.
+
 ## Pausing
 
 Create `.no-auto-update` in a project's directory. The run skips that whole project, including `up -d`, so services you stopped on purpose stay stopped. Remove the file to resume. Other projects keep updating.

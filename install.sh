@@ -146,7 +146,5 @@ cat <<EOF
 
 Run now:  sudo systemctl start $NAME.service
 Logs:     journalctl -u $NAME.service
-Remove:   sudo systemctl disable --now $NAME.timer
-          sudo rm $UNIT_DIR/$NAME.service $UNIT_DIR/$NAME.timer
-          sudo systemctl daemon-reload
+Remove:   sudo ./uninstall.sh
 EOF
